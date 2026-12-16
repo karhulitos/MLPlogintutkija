@@ -1502,6 +1502,7 @@ public class LogintutkijaGUI extends JPanel
 			plot.addAnnotation(alarm_start);
 			
 			//hälytys loppuu
+			//konsoli.append("häly: " + a.getAlarmnr() + " loppu: " + a.getAlarm_end_item().getPeriod().toString() + "\n");
 			double xe = a.getAlarm_end_item().getPeriod().getFirstMillisecond();
 			double ye = a.getAlarm_end_item().getValue().doubleValue();
 			XYPointerAnnotation alarm_end = new XYPointerAnnotation("<" + a.getAlarmnr(), xe, ye, Math.toRadians(end_angle));
@@ -1735,9 +1736,7 @@ public class LogintutkijaGUI extends JPanel
             	//alarm start
             	alarm_save = kayra_taulukko.get(46).get(j);
             	a.setAlarmnr(alarm_save);
-            	if (j > 0) { //eka rivi pois - jos hälytys jatkuu edelliseltä logilta, ei kirjata alkua
-            		a.setAlarm_start_item(bt2.getDataItem(j));
-            	}
+            	a.setAlarm_start_item(bt2.getDataItem(j));
             } else if (kayra_taulukko.get(46).get(j) != alarm_save) { //hälytys muuttui, otetaan loppuaika ylös
             	//konsoli.append("Muuttui! Oli: " + alarm_save + ", on: " + kayra_taulukko.get(46).get(j) +  ".\n");
             	//alarm end
@@ -1755,6 +1754,13 @@ public class LogintutkijaGUI extends JPanel
 	            	a.setAlarmnr(alarm_save);
 	            	a.setAlarm_start_item(bt2.getDataItem(j));
             	}
+            } else if (j+1 == kayra_taulukko.get(46).size()) { //viimeinen tietue, otetaan loppuaika ylös
+            	//konsoli.append("Viimeinen! Oli: " + alarm_save + ", on: " + kayra_taulukko.get(46).get(j) +  ".\n");
+            	//konsoli.append("koko: " + kayra_taulukko.get(46).size() + ", kierros: " + (j+1) +  ".\n");
+            	//alarm end
+            	a.setAlarm_end_item(bt2.getDataItem(j));
+            	alarmlist.add(a);
+            	
             }
             //viimeinen ja hälytys jatkuu
             if (j+1 == kayra_taulukko.get(46).size() && kayra_taulukko.get(46).get(j) == alarm_save && alarm_save != 0) {
