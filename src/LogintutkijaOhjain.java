@@ -549,7 +549,7 @@ public class LogintutkijaOhjain {
             		if(tiedostot.get(i)[1][1].equalsIgnoreCase("CTC")) {
             			ikkuna.getLblMLPMalli().setText("CTC");
             		} else {
-                		ikkuna.getLblMLPMalli().setText(nibecontroller + "1x45");	
+                		ikkuna.getLblMLPMalli().setText(nibecontroller + "1xx5");	
             		}
  
     				//kenttien hashmappi
@@ -1289,6 +1289,7 @@ public class LogintutkijaOhjain {
 	             					kw_sahko.add(muunnaInt(tiedostot.get(i)[j][haeMapista(kentat,tia_haku,false)],tia_kerroin));
 	             				}
 	            			}
+	            			//ikkuna.kirjoitaKonsolille("TIA kerroin: " + tia_kerroin + ": " + muunnaInt(tiedostot.get(i)[j][haeMapista(kentat,tia_haku,false)],tia_kerroin) + ": " + tiedostot.get(i)[j][haeMapista(kentat,tia_haku,false)] + "\n");
 	            			//EP15 END
 	            			
 	            			//Calc. Supply

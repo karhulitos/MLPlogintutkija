@@ -779,7 +779,7 @@ public class LogintutkijaMalli {
              			kentat.add(rs.getString(36));		//BT54 //idx 24
               			kentat.add("0");					//EP14BP8 //idx 25
               			kentat.add("0");					//EP15BP8 //idx 26
-              			kentat.add(""+(int)(Double.parseDouble(rs.getString(25))/100));		//Tot.Int.Add //idx 27 kenttamappi.put("TotIntAdd", ""+(int)(Double.parseDouble(rs.getString(3))*100));
+              			kentat.add(""+(int)(Double.parseDouble(rs.getString(25))));		//Tot.Int.Add //idx 27 kenttamappi.put("TotIntAdd", ""+(int)(Double.parseDouble(rs.getString(3))*100));
 	                   	kentat.add(rs.getString(26));		//BF1 //idx 28
               			kentat.add(rs.getString(45));		//alarm  //idx 29 //lisätty 2025-12-22
 	                   	kentat.add(rs.getString(16));		//Calc.Supply //idx 30
@@ -1156,7 +1156,7 @@ public class LogintutkijaMalli {
                			 kenttamappi.put("EB100-EP15 Prio", rs.getString(3));
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_TotIntAdd","TotIntAdd")) && rs.getString(3) != null) {
                			 kenttamappi.put("TotIntAdd", ""+(int)(Double.parseDouble(rs.getString(3))*100));
-               			 //ohjain.kirjoitaKonsolille("TIA: " + ""+(int)(Double.parseDouble(rs.getString(3))*100) + " ");
+               			 ohjain.kirjoitaKonsolille("TIA: " + ""+(int)(Double.parseDouble(rs.getString(3))*100) + " ");
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_EP14-BF1","EP14-BF1")) && rs.getString(3) != null) {
                			 kenttamappi.put("EP14-BF1", ""+(int)(Double.parseDouble(rs.getString(3))*10));
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_EB100-EP14-PCA","EB100-EP14-PCA")) && rs.getString(3) != null) {
