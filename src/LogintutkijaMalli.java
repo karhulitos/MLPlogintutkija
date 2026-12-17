@@ -1156,7 +1156,7 @@ public class LogintutkijaMalli {
                			 kenttamappi.put("EB100-EP15 Prio", rs.getString(3));
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_TotIntAdd","TotIntAdd")) && rs.getString(3) != null) {
                			 kenttamappi.put("TotIntAdd", ""+(int)(Double.parseDouble(rs.getString(3))*100));
-               			 ohjain.kirjoitaKonsolille("TIA: " + ""+(int)(Double.parseDouble(rs.getString(3))*100) + " ");
+               			 //ohjain.kirjoitaKonsolille("TIA: " + ""+(int)(Double.parseDouble(rs.getString(3))*100) + " ");
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_EP14-BF1","EP14-BF1")) && rs.getString(3) != null) {
                			 kenttamappi.put("EP14-BF1", ""+(int)(Double.parseDouble(rs.getString(3))*10));
                		 } else if (rs.getString(2).equalsIgnoreCase(asetukset.getProperty("tietokanta_arvo_EB100-EP14-PCA","EB100-EP14-PCA")) && rs.getString(3) != null) {
