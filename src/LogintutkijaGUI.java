@@ -1754,7 +1754,7 @@ public class LogintutkijaGUI extends JPanel
 	            	a.setAlarmnr(alarm_save);
 	            	a.setAlarm_start_item(bt2.getDataItem(j));
             	}
-            } else if (j+1 == kayra_taulukko.get(46).size()) { //viimeinen tietue, otetaan loppuaika ylös
+            } else if (alarm_save != 0 && j+1 == kayra_taulukko.get(46).size()) { //viimeinen tietue, otetaan loppuaika ylös
             	//konsoli.append("Viimeinen! Oli: " + alarm_save + ", on: " + kayra_taulukko.get(46).get(j) +  ".\n");
             	//konsoli.append("koko: " + kayra_taulukko.get(46).size() + ", kierros: " + (j+1) +  ".\n");
             	//alarm end
